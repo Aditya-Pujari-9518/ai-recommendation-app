@@ -1,25 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+const getRecommendations = () => {
+  if (!preference) return;
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+  let filtered = products;
+
+  // Extract max price from input (like "$500")
+  const priceMatch = preference.match(/\$(\d+)/);
+  if (priceMatch) {
+    const maxPrice = parseInt(priceMatch[1]);
+    filtered = filtered.filter(p => p.price <= maxPrice);
+  }
+
+  // Match keywords from input to product names
+  const keywords = preference.toLowerCase().split(" ");
+  filtered = filtered.filter(p =>
+    keywords.some(k => p.name.toLowerCase().includes(k))
   );
-}
 
-export default App;
+  setRecommended(filtered.length > 0 ? filtered : products); // fallback
+};
