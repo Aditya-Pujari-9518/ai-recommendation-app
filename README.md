@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Product Recommendation System
 
 ## Description
@@ -23,3 +24,7 @@ to suggest products based on user preferences.
 - Backend integration for secure API usage
 - Better UI/UX
 - Advanced recommendation logic
+=======
+# ai-recommendation-app
+AI-powered Product Recommendation System built with React and Node.js. Users input preferences (keywords/price) and the app recommends products dynamically. Demonstrates AI integration, frontend-backend interaction, and full-stack development skills.
+>>>>>>> 4497d49a359edad79d3db1f1d8f2c7d4bff3f0e1
